@@ -1,11 +1,8 @@
 FROM ubuntu:24.04
-ARG PHP_VERSION="8.3"
+ARG PHP_VERSION="8.4"
 
-COPY ondrej-ubuntu-php.gpg /etc/apt/trusted.gpg.d/
-COPY ondrej-ubuntu-php.list /etc/apt/sources.list.d/
+COPY sury-php.sources /etc/apt/sources.list.d/
 RUN apt-get update
-##RUN apt install -y software-properties-common --no-install-recommends  --no-install-suggests 
-##RUN add-apt-repository -y ppa:ondrej/php
 RUN apt-get install -y php${PHP_VERSION}-fpm php${PHP_VERSION}-cli php${PHP_VERSION}-curl php${PHP_VERSION}-mysql php${PHP_VERSION}-bcmath php${PHP_VERSION}-gd php${PHP_VERSION}-imagick php${PHP_VERSION}-mbstring php${PHP_VERSION}-opcache php${PHP_VERSION}-readline php${PHP_VERSION}-xml php${PHP_VERSION}-zip php${PHP_VERSION}-sqlite3 php${PHP_VERSION}-redis php${PHP_VERSION}-soap php${PHP_VERSION}-intl php${PHP_VERSION}-bz2 libfcgi-bin
 RUN apt-get clean
 RUN ln -s /usr/sbin/php-fpm${PHP_VERSION} /usr/sbin/php-fpm
